@@ -1,0 +1,18 @@
+services:
+  n8n:
+    image: n8nio/n8n
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_SECURE_COOKIE=false
+      - WEBHOOK_URL=https://euajw-38-25-53-82.run.pinggy-free.link
+    volumes:
+      - n8n_data:/home/node/.n8n
+  python-api:
+    build: ./python-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./pagos:/app/pagos
+volumes:
+  n8n_data:
